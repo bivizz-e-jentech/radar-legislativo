@@ -228,8 +228,7 @@ def _chave_despesa(linha: pd.Series) -> str:
 
 def despesas(raw: list[dict], ids_deputados: set[int], q: Qualidade) -> pd.DataFrame:
     cols = ["chave", "id_deputado", "ano", "mes", "tipo_despesa", "data_documento", "valor_documento",
-            "valor_liquido", "valor_glosa", "estorno", "nome_fornecedor", "cnpj_cpf_fornecedor",
-            "url_documento"]
+            "valor_liquido", "valor_glosa", "nome_fornecedor", "cnpj_cpf_fornecedor", "url_documento"]
     if not raw:
         return pd.DataFrame(columns=cols)
     df = pd.json_normalize(raw)
@@ -244,12 +243,14 @@ def despesas(raw: list[dict], ids_deputados: set[int], q: Qualidade) -> pd.DataF
         df[c] = pd.to_numeric(df[c], errors="coerce")
     df["tipo_despesa"] = _texto(df["tipo_despesa"])
     df["nome_fornecedor"] = _texto(df["nome_fornecedor"])
-    # Valor líquido negativo NÃO é erro: é compensação/estorno de bilhete aéreo e similares.
-    # Fica no banco, marcado, para não distorcer o total gasto.
-    df["estorno"] = df["valor_liquido"] < 0
+    # A API publica valorLiquido com o sinal invertido (-valorDocumento) em 99,96% dos documentos.
+    # Em vez de confiar no sinal, recalcula-se pela definição do campo: documento menos glosa.
+    df["valor_glosa"] = df["valor_glosa"].fillna(0)
+    df["valor_liquido"] = (df["valor_documento"] - df["valor_glosa"]).round(2)
 
-    df = q.aplicar(df, "despesas", "valor nulo", df["valor_documento"].isna() | df["valor_liquido"].isna())
+    df = q.aplicar(df, "despesas", "valor nulo", df["valor_documento"].isna())
     df = q.aplicar(df, "despesas", "valor do documento negativo", df["valor_documento"] < 0)
+    df = q.aplicar(df, "despesas", "glosa maior que o documento", df["valor_liquido"] < 0)
     df = q.aplicar(df, "despesas", "tipo de despesa nulo", df["tipo_despesa"].isna())
     df = q.aplicar(df, "despesas", "mês inválido", ~df["mes"].between(1, 12))
     df = q.aplicar(df, "despesas", "deputado desconhecido", ~df["id_deputado"].isin(ids_deputados))

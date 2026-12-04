@@ -39,9 +39,13 @@ CREATE TABLE IF NOT EXISTS temas (
 
 -- De-para entre os 32 temas oficiais da Câmara e a taxonomia da Bússola.
 -- Serve para MEDIR a acurácia da classificação por IA.
-CREATE TABLE IF NOT EXISTS temas_mapa_oficial (
-    tema_oficial    text PRIMARY KEY,
-    tema_id         smallint NOT NULL REFERENCES temas(id)
+-- Tabela-semente recriada a cada execução. Um tema oficial pode valer para mais de um tema de
+-- negócio (ex.: "Comunicações" cobre rádio/TV e também internet/telecom).
+DROP TABLE IF EXISTS temas_mapa_oficial CASCADE;
+CREATE TABLE temas_mapa_oficial (
+    tema_oficial    text NOT NULL,
+    tema_id         smallint NOT NULL REFERENCES temas(id),
+    PRIMARY KEY (tema_oficial, tema_id)
 );
 
 -- ---------------------------------------------------------------- fatos
@@ -134,7 +138,6 @@ CREATE TABLE IF NOT EXISTS despesas (
     valor_documento     numeric(12,2) NOT NULL,
     valor_liquido       numeric(12,2) NOT NULL,
     valor_glosa         numeric(12,2),
-    estorno             boolean NOT NULL DEFAULT false,  -- valor líquido negativo = compensação
     nome_fornecedor     text,
     cnpj_cpf_fornecedor text,
     url_documento       text,
@@ -179,6 +182,9 @@ CREATE TABLE IF NOT EXISTS ia_custos (
 -- tema_ia_id continua sendo o tema FINAL (LLM quando houver, senão embedding).
 ALTER TABLE proposicoes ADD COLUMN IF NOT EXISTS tema_embedding_id smallint REFERENCES temas(id);
 ALTER TABLE proposicoes ADD COLUMN IF NOT EXISTS tema_llm_id smallint REFERENCES temas(id);
+-- Migração v1.2: "estorno" partia de uma premissa errada (o sinal do valorLiquido da API é invertido).
+DROP VIEW IF EXISTS vw_despesas_deputados;
+ALTER TABLE despesas DROP COLUMN IF EXISTS estorno;
 
 CREATE TABLE IF NOT EXISTS alertas_enviados (
     id_proposicao   integer NOT NULL REFERENCES proposicoes(id),

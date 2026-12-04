@@ -58,13 +58,13 @@ def test_meses_da_janela_cruza_ano():
 
 # ---------------------------------------------------------------- transformação
 
-def test_despesas_marca_estorno_e_rejeita_documento_negativo():
+def test_despesas_recalcula_liquido_e_rejeita_documento_negativo():
     base = {"idDeputado": 10, "ano": 2026, "mes": 11, "tipoDespesa": "PASSAGEM AÉREA", "codDocumento": "1",
             "numDocumento": "A", "parcela": 0, "cnpjCpfFornecedor": "1", "dataDocumento": "2026-11-03T00:00:00",
             "valorGlosa": 0, "nomeFornecedor": "CIA", "urlDocumento": None}
     raw = [
         {**base, "valorDocumento": 100.0, "valorLiquido": 100.0},
-        {**base, "codDocumento": "2", "valorDocumento": 50.0, "valorLiquido": -50.0},   # estorno: fica
+        {**base, "codDocumento": "2", "valorDocumento": 50.0, "valorLiquido": -50.0, "valorGlosa": 10.0},  # sinal da API invertido
         {**base, "codDocumento": "3", "valorDocumento": -5.0, "valorLiquido": -5.0},    # inválido: sai
         {**base, "valorDocumento": 100.0, "valorLiquido": 100.0},                       # duplicado: sai
         {**base, "codDocumento": "4", "idDeputado": 99, "valorDocumento": 1.0, "valorLiquido": 1.0},  # deputado desconhecido
@@ -72,7 +72,7 @@ def test_despesas_marca_estorno_e_rejeita_documento_negativo():
     q = transform.Qualidade()
     df = transform.despesas(raw, {10}, q)
     assert len(df) == 2
-    assert sorted(zip(df["valor_liquido"], df["estorno"])) == [(-50.0, True), (100.0, False)]
+    assert sorted(df["valor_liquido"]) == [40.0, 100.0]  # documento - glosa, nunca o sinal da API
     regras = {r["regra"]: r["quantidade"] for r in q.rejeicoes}
     assert regras == {"valor do documento negativo": 1, "deputado desconhecido": 1, "duplicado em chave": 1}
 

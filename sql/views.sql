@@ -86,7 +86,7 @@ CREATE VIEW vw_despesas_deputados AS
 SELECT d.id, d.nome, d.sigla_partido, d.sigla_uf, x.ano, x.mes,
        count(*)                                    AS documentos,
        sum(x.valor_liquido)                        AS total_liquido,
-       count(*) FILTER (WHERE x.estorno)           AS estornos
+       sum(x.valor_glosa)                          AS total_glosado
 FROM despesas x
 JOIN deputados d ON d.id = x.id_deputado
 GROUP BY d.id, d.nome, d.sigla_partido, d.sigla_uf, x.ano, x.mes;

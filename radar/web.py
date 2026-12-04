@@ -33,7 +33,7 @@ TABELAS = {
     "vw_proposicoes_enriquecidas": "SELECT id, identificacao, data_apresentacao, tema, impacto_ia, relevancia, urgente, resumo_ia, ementa FROM vw_proposicoes_enriquecidas WHERE materia_principal ORDER BY data_apresentacao DESC",
     "votacoes": "SELECT * FROM votacoes ORDER BY data DESC, data_hora_registro DESC",
     "votos": "SELECT * FROM votos ORDER BY data_registro DESC",
-    "despesas": "SELECT id_deputado, ano, mes, tipo_despesa, data_documento, valor_liquido, estorno, nome_fornecedor FROM despesas ORDER BY data_documento DESC NULLS LAST",
+    "despesas": "SELECT id_deputado, ano, mes, tipo_despesa, data_documento, valor_documento, valor_glosa, valor_liquido, nome_fornecedor FROM despesas ORDER BY data_documento DESC NULLS LAST",
     "deputados": "SELECT id, nome, sigla_partido, sigla_uf, email FROM deputados ORDER BY nome",
     "partidos": "SELECT * FROM partidos ORDER BY sigla",
     "temas": "SELECT id, nome, critico, descricao, modelo FROM temas ORDER BY id",

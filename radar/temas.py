@@ -64,7 +64,8 @@ TEMAS: list[dict] = [
 
 # De-para dos temas oficiais da Câmara (/referencias/proposicoes/codTema) para a taxonomia.
 # Só temas com correspondência clara: os ambíguos ficam de fora da medição de acurácia.
-MAPA_OFICIAL: dict[str, int] = {
+# Uma tupla = o tema oficial cobre mais de um tema de negócio (qualquer um deles conta como acerto).
+MAPA_OFICIAL: dict[str, int | tuple[int, ...]] = {
     "Finanças Públicas e Orçamento": 1,
     "Economia": 2,
     "Indústria, Comércio e Serviços": 2,
@@ -78,7 +79,7 @@ MAPA_OFICIAL: dict[str, int] = {
     "Arte, Cultura e Religião": 5,
     "Esporte e Lazer": 5,
     "Ciência, Tecnologia e Inovação": 6,
-    "Comunicações": 14,
+    "Comunicações": (14, 6),  # rádio/TV e também internet, plataformas e telecom
     "Meio Ambiente e Desenvolvimento Sustentável": 7,
     "Energia, Recursos Hídricos e Minerais": 7,
     "Agricultura, Pecuária, Pesca e Extrativismo": 8,

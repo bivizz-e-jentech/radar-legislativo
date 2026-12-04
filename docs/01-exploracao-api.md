@@ -38,9 +38,12 @@ em vez de calcular o número de páginas.
    → As proposições afetadas pelas votações da janela também são detalhadas e carregadas.
 3. **`valorLiquido` negativo na cota não é erro**: é compensação/estorno (ex.: bilhete aéreo).
    → Não é descartado; vira `estorno = true`. O que é descartado é `valorDocumento` negativo.
-4. **A Câmara indexa temas oficiais, mas com atraso**: proposições do dia ainda não têm tema.
-   → A IA classifica no dia em que a matéria entra, e os temas oficiais (quando existem) servem
-   de **gabarito para medir a acurácia** da IA (view `vw_acuracia_ia`).
+4. **A Câmara indexa temas oficiais e palavras-chave em cerca de 1 dia**: das 19 matérias apresentadas
+   em 03/12, 13 ainda estavam sem tema e sem keywords na extração do dia seguinte. Os temas oficiais são
+   32, genéricos e multi-rótulo (uma proposição tem 3 ou 4), sem noção de impacto.
+   → A IA entrega o que o tema oficial não dá: **um** tema da taxonomia de negócio, nota de impacto e
+   resumo, no mesmo dia. E os temas oficiais viram **gabarito para medir a acurácia** da IA
+   (view `vw_acuracia_ia`).
 5. **A API limita a taxa (HTTP 429)** quando muitas chamadas chegam em paralelo.
    → Retry com espera exponencial (2, 4, 8, 16 s) e no máximo 6 chamadas simultâneas.
 6. **O texto integral é um PDF/DOC** (`urlInteiroTeor`), não texto estruturado.

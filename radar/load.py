@@ -49,11 +49,10 @@ def criar_schema() -> None:
                     descricao = EXCLUDED.descricao,
                     embedding = CASE WHEN temas.descricao = EXCLUDED.descricao THEN temas.embedding END
             """), {**t, "critico": t["nome"] in config.TEMAS_CRITICOS})
-        for oficial, tema_id in MAPA_OFICIAL.items():
-            con.execute(text("""
-                INSERT INTO temas_mapa_oficial (tema_oficial, tema_id) VALUES (:o, :t)
-                ON CONFLICT (tema_oficial) DO UPDATE SET tema_id = EXCLUDED.tema_id
-            """), {"o": oficial, "t": tema_id})
+        for oficial, destino in MAPA_OFICIAL.items():
+            for tema_id in (destino if isinstance(destino, tuple) else (destino,)):
+                con.execute(text("INSERT INTO temas_mapa_oficial (tema_oficial, tema_id) VALUES (:o, :t)"),
+                            {"o": oficial, "t": tema_id})
     executar_sql_arquivo("views.sql")
 
 
