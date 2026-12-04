@@ -1,0 +1,28 @@
+# Banco do Radar Legislativo na vps-dev-01.
+# Sobe com: docker compose -f docker-compose.db.yml --env-file .env up -d
+services:
+  radar-legislativo-postgres:
+    image: pgvector/pgvector:pg18
+    container_name: radar-legislativo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: radar_legislativo
+      POSTGRES_USER: radar_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      TZ: America/Sao_Paulo
+    ports:
+      - "127.0.0.1:5437:5432"   # só loopback; acesso externo por túnel SSH
+    volumes:
+      - radar-legislativo-pgdata:/var/lib/postgresql
+    networks: [radar-legislativo]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U radar_admin -d radar_legislativo"]
+      interval: 10s
+      retries: 5
+
+volumes:
+  radar-legislativo-pgdata:
+
+networks:
+  radar-legislativo:
+    name: radar-legislativo

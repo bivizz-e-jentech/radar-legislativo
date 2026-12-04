@@ -1,0 +1,357 @@
+[00:00] Olá pra quem está ouvindo, eu sou a sua Anfitriã e estou super animada pra nossa imersão de hoje.
+[00:08] Sabe, nesse exato momento lá em Brasília, tem 513 deputados tomando decisões diárias
+[00:15] que, bom, vão alterar completamente o rumo do país.
+[00:19] É, desde impostos até aquela regulação sobre inteligência artificial, né?
+[00:24] Exato! E o detalhe mais crucial disso tudo é que cada um desses votos,
+[00:28] cada centavo gasto com cota, fica lá. Totalmente público.
+[00:33] A API da Câmara dos Deputados entrega tudo isso de graça.
+[00:38] Sim, jorrando informação o tempo todo.
+[00:40] Pois é. Mas o que me deixa perplexa é que mesmo com tudo isso aberto,
+[00:45] ainda tem consultorias por aí cobrando uns, sei lá, 15 mil reais por mês,
+[00:50] só pra ter seres humanos lendo o site da Câmara no olho, sabe? O dia inteiro.
+[00:56] É um abismo de eficiência, né? Porque assim, o que a gente tem aqui não é um problema de escassez de dados.
+[01:03] A fonte é maravilhosa. O problema é a falta crônica de engenharia de dados.
+[01:08] Com certeza.
+[01:09] As informações estão lá, mas quem tenta consumir isso na mão acaba,
+[01:13] inevitavelmente, se afogando num mar de planilhas.
+[01:16] Certo, vamos desimpacotar isso então.
+[01:19] Porque o nosso foco nessa análise de hoje é explorar exatamente isso.
+[01:24] A gente tem em mãos um documento fascinante.
+[01:27] É o guia da fase 1 do projeto integrador de uma pós-graduação em engenharia de dados da XPereum.
+[01:34] Ah, o famoso projeto radar legislativo.
+[01:37] Esse mesmo. A nossa missão hoje é distrinchar como transformar esse oceano bruto de dados governamentais
+[01:44] em um pipeline automatizado, sabe? Um ETL de respeito que usa inteligência artificial
+[01:50] pra gerar valor real de mercado.
+[01:52] E o que é fascinante aqui é que esse não é só um exercício acadêmico.
+[01:57] A dor de escrita no documento é brutalmente real.
+[01:59] Ele cria até uma empresa fictícia, a Bússola Pública, pra ilustrar isso.
+[02:03] Ah, sim, a Bússola Pública.
+[02:06] Onde o CEO vende relatórios caríssimos baseados no botão F5 do teclado dos analistas.
+[02:13] Exatamente. Pensa no cenário. Você tem dois analistas.
+[02:17] Eles não usam um banco de dados centralizado.
+[02:20] Eles usam aquelas planilhas pessoais que ficam salvas no desktop de cada um.
+[02:24] Nossa, um pesadelo de gestão.
+[02:26] Total. E aí não tem histórico estruturado. A classificação é um caos absoluto.
+[02:32] Por exemplo, um analista leu uma lei sobre criptomoadas e digita na planilha que o tema é tipo tecnologia.
+[02:38] Ah, e aí o colega dele pega um projeto igualzinho e escreve inovação financeira.
+[02:44] Pois é. Na hora de gerar o relatório, as métricas nunca batem.
+[02:49] E o pior de tudo, a ferida mais aberta que o documento aponta é depender da memória humana para enviar alertas.
+[02:56] É, porque se um projeto superpolemico entra na sexta-feira à noite...
+[03:00] E o analista simplesmente esquece de mandar o e-mail de aviso.
+[03:04] O cliente vai ler sobre isso no jornal de segunda-feira e aí a consultoria perde o contrato.
+[03:08] É, tentar esvaziar uma piscina olímpica usando um canudinho. Simplesmente não escala.
+[03:14] Mas, beleza. A gente entende que o processo manual está falido.
+[03:18] Só que o documento deixa claro que não dá para simplesmente sair escrevendo o Código de Inteligência Artificial no primeiro dia, né?
+[03:24] Nem pensar. É preciso construir os alicerces primeiro.
+[03:28] A primeira fase que o guia exige é a de exploração e extração bruta.
+[03:33] Fundações sólidas e eles dão uma regra de ouro para lidar com a PS.
+[03:37] Que é curiosidade primeiro, código depois.
+[03:40] Exato. Antes de abrir o Python, quem está construindo o projeto precisa usar o navegador,
+[03:46] ou uma ferramenta como Postman, e bater lá nos endereços da API.
+[03:51] Nos endpoints de deputados, de proposições...
+[03:54] Tem que olhar para a cara do dado, né?
+[03:56] Entendeu o formato que a Câmara manda essas respostas antes de tentar automatizar a extração.
+[04:01] Isso. E só depois de conhecer o terreno é que vem a extração inteligente.
+[04:06] O documento fala bastante do uso da biblioteca Requests no Python.
+[04:10] É. E o texto detalha muito a questão da paginação, porque o governo não vai te mandar 10 mil leis de uma vez num pacote só.
+[04:17] Não mesmo. Eles mandam de 100 em 100.
+[04:20] Então, o script precisa de um loop, um comando while, para pedir a página 1, depois a 2,
+[04:26] lidando também com os momentos em que a internet cai, ou o servidor do governo demora para responder.
+[04:32] O famoso try e accept.
+[04:34] Ah, sim, para não deixar o programa morrer por causa de um erro bobo de conexão.
+[04:39] Mas, sabe, lendo essa parte da extração, me bateu uma dúvida operacional.
+[04:44] O documento bate na tecla de que você tem que salvar o JSON bruto,
+[04:48] aquele artigo feio e cheio de texto, direto no seu computador.
+[04:52] Salvar localmente.
+[04:54] É, mas por que salvar localmente antes de tentar limpar os dados?
+[04:59] Não seria bem mais rápido puxar o dado da API, já jogar no script de limpeza
+[05:04] e mandar para o banco de dados tudo numa tacada só?
+[05:06] Olha, essa é uma dúvida clássica.
+[05:08] Mas a resposta é sobre um princípio vital da engenharia de dados, que é a resiliência.
+[05:15] Se conectarmos isso ao cenário maior da bússola pública, tenta imaginar a seguinte situação.
+[05:21] Tá, manda.
+[05:21] Você escreve um script que faz tudo ao mesmo tempo.
+[05:25] Ele puxa o dado, limpa, transforma e salva no banco.
+[05:29] Aí ele fica rodando por três horas baixando dados de cinco anos.
+[05:33] Lá no finalzinho, a etapa de limpeza acha um caractere estranho num nome de deputado.
+[05:39] Ixi, um acento não planejado.
+[05:42] Isso.
+[05:44] E aí o script inteiro quebra.
+[05:46] Dá pau.
+[05:47] E o banco de dados fica pela metade.
+[05:49] Nossa, que dor de cabeça.
+[05:52] E aí, o que faz?
+[05:53] Se você não salvou os dados brutos no seu computador, você vai ter que fazer todas aquelas
+[05:58] milhares de requisições lá na API da Câmara de novo.
+[06:01] E o servidor do governo pode te bloquear por abuso de acesso.
+[06:04] Ah, entendi.
+[06:06] Então salvar o JSON primeiro é tipo, sei lá, teu backup garantido da matéria-prima?
+[06:12] É exatamente isso.
+[06:14] Salva o dado bruto uma vez só na sua máquina.
+[06:16] A partir daí, se a sua etapa de transformação quebrar 50 vezes, não tem problema.
+[06:22] Você não precisa mais acessar a internet.
+[06:24] O dado está seguro com você.
+[06:25] É.
+[06:26] O documento até menciona aquele erro clássico de iniciante de tentar baixar quatro anos
+[06:31] de histórico logo no primeiro dia de trabalho.
+[06:34] A recomendação é começar bem pequeno, tipo sete dias.
+[06:38] Sim, garante que o processo funciona de ponta a ponta com uma mostra pequena e só depois
+[06:43] liga a torneira com o fluxo inteiro.
+[06:45] Faz todo sentido.
+[06:47] Bom, então a gente extraiu a matéria-prima e guardou com segurança.
+[06:51] Mas ainda temos um bando de arquivos de texto bagonçados, o que nos leva para a próxima
+[06:57] fase.
+[06:58] Precisamos dar ordem a esse caos.
+[06:59] A fase de transformação e modelagem.
+[07:02] É.
+[07:03] E o guia introduz o uso do pandas, que é uma biblioteca famosíssima em Python para
+[07:08] carregar esses JSONs e transformar em formato de tabela.
+[07:12] O pandas é fantástico para isso.
+[07:14] Ele joga os dados na memória de um jeito muito fácil de manipular.
+[07:18] Da limpeza foi a simplicidade.
+[07:20] Por exemplo, como descobrir se a câmera cadastrou um valor de rainbow suerrado?
+[07:25] Você não precisa de uma ferramenta super complexa.
+[07:28] O texto cita um código simples no pandas, onde você filtra valores menores que zero.
+[07:33] Afinal, despesa negativa não existe, né?
+[07:36] O básico bem feito resolve 90% dos problemas.
+[07:40] E depois que a sujeira maior sai, a gente entra na modelagem de dados de verdade.
+[07:45] O projeto exige separar tudo em tabelas-fato e tabelas-dimensão.
+[07:49] Eu queria que você explicasse isso um pouquinho melhor para quem está nos ouvindo.
+[07:52] Qual é a lógica dessa separação?
+[07:54] Bom, pensa que as tabelas-fato são os eventos.
+[07:58] São coisas que acontecem no tempo.
+[08:00] Uma votação no plenário é um fato.
+[08:03] Uma despesa de cota parlamentar é um fato.
+[08:05] Certo.
+[08:06] Nessas tabelas, a gente só coloca números e os chamados IDEs, que são os identificadores.
+[08:13] Você não escreve o nome completo do deputado na tabela-fato de votação.
+[08:18] Você escreve o ID 22 votou sim.
+[08:21] E o nome dele vai para onde?
+[08:23] Vai para a tabela-dimensão.
+[08:25] As dimensões são os cadastros, os contextos.
+[08:28] A dimensão de deputados diz que o ID 22 é o deputado João Silva, do partido tal, do estado tal.
+[08:35] Ah, entendi.
+[08:36] Então, se o deputado João mudar de partido no meio do mandato,
+[08:39] eu não preciso alterar milhares de linhas de votação que ele já fez.
+[08:43] Exato.
+[08:44] Você altera só uma linha na tabela-dimensão.
+[08:47] Isso deixa o Banco de Dados incrivelmente leve e ágil.
+[08:50] Fantástico.
+[08:51] E falando em Banco de Dados, o projeto especifica o uso do Pós-Grace,
+[08:56] mas ele é bem categórico sobre uma coisa.
+[08:59] Tem que ser na nuvem.
+[09:01] Eles sugerem o Supa Base, o Neon, o Rayway.
+[09:04] Isso levanta uma questão importante que o documento aborda sobre mercado de trabalho.
+[09:09] E portifólio.
+[09:10] Muita gente constrói o pipeline rodando o Banco de Dados ali, local, na própria máquina, sabe?
+[09:16] O famoso funciona na minha máquina.
+[09:19] Isso.
+[09:20] E aí, na hora de apresentar numa entrevista de emprego ou para o dono da bússola pública,
+[09:24] o que você vai mostrar?
+[09:26] Um monte de código na sua tela?
+[09:28] O guia deixa claro que ter o Banco rodando na nuvem muda o jogo.
+[09:31] Você entrega um link para o recrutador e diz, olha aqui, o Banco está no ar recebendo
+[09:36] o dado ao vivo.
+[09:37] Dá muito mais credibilidade, é palpável, né?
+[09:40] Sem comparação.
+[09:41] E além da vitrine, o Supa Base, que é uma das opções de hospedagem,
+[09:45] tem um bônus matador.
+[09:47] Ele já vem com uma extensão chamada PG Vector, habilitada nativamente.
+[09:52] Hum, o PG Vector, isso é o grancho perfeito.
+[09:57] Porque ter um Banco de Dados bonitinho, limpo e estruturado na nuvem, é legal.
+[10:02] É o padrão da indústria.
+[10:04] Mas não é isso que vai diferenciar esse projeto de um pipeline genérico.
+[10:08] É verdade.
+[10:09] Aqui é que a coisa fica realmente interessante na nossa análise.
+[10:13] A etapa 4 introduz a inteligência artificial.
+[10:17] É o grande diferencial.
+[10:19] E o guia divide essa inteligência em dois caminhos principais.
+[10:23] E os dois atacam exatamente aquelas dores lá da primeira etapa.
+[10:26] Vamos falar do caminho A primeiro, que é a classificação temática automática.
+[10:32] A gente lembra do problema dos analistas classificando a mesma lei com temas diferentes, certo?
+[10:37] Sim, a falta de padronização total.
+[10:40] E aí, a solução proposta é usar algo chamado embeddings.
+[10:44] Usando a API da OpenAI, explica para a gente como isso funciona na prática.
+[10:49] Bom, os embeddings são alucinantes.
+[10:53] Em vez de pedir para o chat EPT ler e responder um texto longo, você manda a ementa da lei
+[10:59] para API de embeddings da OpenAI.
+[11:02] O modelo matemático deles leia aquele texto e devolve um vetor.
+[11:06] Um vetor.
+[11:07] É.
+[11:08] Uma lista gigante de números, umas 1.500 coordenadas.
+[11:12] Basicamente, a IA transforma o significado das palavras em coordenadas numéricas de um
+[11:18] espaço multidimensional.
+[11:19] Caramba!
+[11:20] Tipo um mapa GPS do significado.
+[11:23] Tipo isso.
+[11:24] E a mágica é que conceitos parecidos ficam com coordenadas próximas nesse mapa.
+[11:29] O vetor da palavra hospital vai ficar muito pertinho do vetor da palavra médico
+[11:33] e muito longe do vetor de impostos.
+[11:36] Nossa, genial.
+[11:37] Então a bússula pública pode definir uma lista de, sei lá, 10 temas oficiais.
+[11:42] Aí entra um projeto de lei novo, o sistema transforma em vetor e a matemática, por
+[11:47] e simples, mede qual o tema oficial está mais perto daquele projeto no mapa.
+[11:51] Isso.
+[11:52] Eles chamam de similaridade de cosseno.
+[11:55] O sistema acha o tema mais próximo em milissegundos e salva isso na tabela
+[11:59] fato.
+[12:00] Acabou a briga das planilhas.
+[12:02] A classificação agora é padronizada em matemática.
+[12:05] É revolucionário.
+[12:06] E tem o caminho B também que é focado no resumo executivo.
+[12:10] Pegar aquele texto jurídico gigante, sabe, cheio de termos complicados.
+[12:14] Mandar para o modelo de linguagem, tipo um LLM, e passar um prompt super restrito.
+[12:19] Um prompt do tipo.
+[12:21] Resuma essa proposição em no máximo três linhas e em uma linguagem clara para um
+[12:25] executivo de negócios que não é advogado.
+[12:28] Fica mastigadinha para o cliente.
+[12:30] Mas espera.
+[12:31] Tem uma pulga atrás da minha orelha aqui com essa camada de IA.
+[12:34] O que foi?
+[12:35] Ela escala disso.
+[12:36] O congresso gera um volume insano de documentos o tempo todo.
+[12:40] Se o pipeline for chamar API paga da OpenAI para toda vírgula que passa por Brasília,
+[12:46] isso não vai estourar o orçamento da consultoria num piscar de olhos.
+[12:49] Olha, esse é um ponto crítico e o documento é super rigoroso quanto a isso.
+[12:54] Eles têm uma regra de ouro de custo.
+[12:56] Nunca rode o script inteiro com a IA ligada da primeira vez.
+[13:00] Você testa com dez proposições.
+[13:03] Dez.
+[13:04] Ah, entendi, para sentir o peso no bolso primeiro.
+[13:07] Sim.
+[13:08] Você processa dez leis, entra no painel de faturamento da OpenAI e olha lá.
+[13:13] Custou cinco centavos.
+[13:14] Ótimo.
+[13:15] Agora multiplica pelo volume mensal do governo.
+[13:18] Aí sim você tem a viabilidade financeira da solução.
+[13:21] E além do custo financeiro, o documento bate muito na tecla do perigo do que eles
+[13:26] chamam de teatro de IA.
+[13:28] Teatro de IA, gostei do termo, o que é?
+[13:31] É quando o desenvolvedor coloca a inteligência artificial no projeto só para enfeitar, só
+[13:37] para colocar no currículo.
+[13:38] Por exemplo, o sistema gera os resumos mais lindos do mundo, mas isso fica escondido lá
+[13:43] na tabela do banco de dados e ninguém nunca lê.
+[13:46] Não muda nada na vida do cliente.
+[13:48] Exato.
+[13:49] Se a IA não melhora o relatório final, se ela não agiliza o alerta que chega
+[13:54] para o CEO, ele é inútil, é só teatro, tem que gerar valor real.
+[13:58] Tem que fazer a engrenagem do negócio girar melhor.
+[14:01] Bom, recapitulando nossa imersão até agora, a gente extraia os dados sem derrubar o governo,
+[14:08] a gente limpou as bizarrices com pandas, modelou bonitinho em tabelas fato e dimensão, colocou
+[14:15] tudo na nuvem com postgres e ainda corou o processo com a análise semântica da
+[14:20] OpenAI.
+[14:21] Um projeto em tanto.
+[14:22] Sim.
+[14:23] E se a gente parar por aí, tem um furo gigantesco na história.
+[14:28] Porque todo dia de manhã, um analista da bússula pública ainda teria que sentar na cadeira
+[14:34] e dar play nesse script manualmente, a consultoria ainda não escalou de verdade, né?
+[14:39] Nem um pouco.
+[14:40] E aí que entra a etapa 5, o piloto automático, a automação.
+[14:45] O guia sugere usar ferramentas de workflow como o N8N.
+[14:50] O N8N é supervisual, né?
+[14:53] Muito.
+[14:54] A ideia é que você configura o N8N para olhar para o relógio e religiosamente às 6 da manhã
+[15:01] ele dispara sozinho seu script Python.
+[15:04] O pipeline roda inteiro enquanto a cidade está dormindo.
+[15:07] Maravilhoso.
+[15:08] E não só isso.
+[15:09] Lembra dos alertas que eram o calcanhar de Aquiles da consultoria?
+[15:12] O analista que esquecia de mandar o e-mail na sexta noite.
+[15:16] Esse mesmo.
+[15:17] Com o N8N você cria um gatilho.
+[15:20] E o pipeline processou um projeto de lei que a IA classificou como, digamos, risco regulatório
+[15:25] crítico.
+[15:26] O próprio N8N manda uma mensagem direto num grupo de telegranda de diretoria na mesma
+[15:31] hora.
+[15:32] Nossa!
+[15:33] O tempo de resposta da consultoria cai de três dias para três segundos.
+[15:37] Isso é muito poderoso, mas para sustentar uma máquina dessas rodando sozinha não
+[15:43] dá para fazer as coisas de qualquer jeito.
+[15:45] E o guia cobra uma higiene de engenharia muito forte nessa etapa final, né?
+[15:49] Sim, eles são implacáveis com a organização.
+[15:52] O uso do git e do GitHub é obrigatório.
+[15:55] E não é fazer aquele comit gigantesco no final do mês com a mensagem finalizei o projeto.
+[16:01] Ninguém entende o que foi feito.
+[16:03] Pois é.
+[16:04] Os comits têm que ser frequentes, mostrando a evolução do código linha a linha.
+[16:09] E tem a regra mais importante de todas sobre o GitHub, que é o uso do arquivo
+[16:13] Git Ignore.
+[16:14] Ah, para esconder as chaves de acesso.
+[16:16] Exatamente.
+[16:17] Se você não colocar o arquivo com a chave secreta da sua conta da OpenAI no Git Ignore
+[16:23] e mandar isso para o GitHub público, e não é só qualquer pessoa, tem robôs que varrem
+[16:29] o GitHub o dia inteiro só procurando chaves vazadas.
+[16:33] Em questão de cinco minutos, alguém sequestra sua chave e faz requisições pesadas lá
+[16:38] na Ásia.
+[16:39] No dia seguinte a sua conta vem cinco mil dólares.
+[16:42] É um erro que destrói empresas.
+[16:44] Nossa, segurança básica não é luxo.
+[16:47] Então tem que tomar muito cuidado com isso.
+[16:49] E indo para o lado não técnico dessa etapa final, a entrega do projeto também passa muito
+[16:55] pela comunicação.
+[16:56] Certo?
+[16:57] O tal do marketing do projeto.
+[16:58] Com certeza.
+[16:59] O recrutador que vai avaliar o seu portfólio não vai ler as suas duas mil linhas de código
+[17:04] logo de cara.
+[17:06] Ele abre o arquivo Readme do projeto, se o Readme estiver vazio, ou só com textos
+[17:11] soltos, sem um diagrama da arquitetura, sem prints do banco funcionando, a chance
+[17:16] do cara fechar a aba enorme.
+[17:19] A embalagem importa.
+[17:20] E tem também o pit que eles pedem, não é?
+[17:23] Sim, um pit executivo, seis slides focados no problema de negócio e não só na tecnologia.
+[17:30] Você tem que provar que você não fez só um script, você criou uma solução para
+[17:35] a dor da bússula pública.
+[17:36] Então o que tudo isso significa no fim das contas?
+[17:40] Se a gente olhar para o peso de todas essas exigências da extração bruta até
+[17:45] o pit executivo.
+[17:46] Significa uma separação brutal no mercado de trabalho.
+[17:51] Os recrutadores não aguentam mais abrir portfólios que são todos iguais.
+[17:57] Todo mundo analisando os mesmos dados prontos do Titanic ou catálogos do Netflix?
+[18:04] Dados fáceis estáticos, né?
+[18:05] Exato.
+[18:06] Quando você chega com um pipeline que extrai dado real do governo todo santo dia, lida
+[18:12] com paginação, trata erro, usa e há de um jeito financeiramente responsável e entrega
+[18:17] lerda no tele grande forma autônoma, o recrutador vê que você sabe resolver problema real.
+[18:24] A fonte diz que essa é a diferença entre você receber uma oferta de salário de
+[18:29] 8 mil reais ou uma de 14 mil reais no mercado de hoje.
+[18:34] É a ponte entre a teoria e a vida real.
+[18:38] Bom, fazendo uma reflexão final de tudo que vimos, nós pegamos um processo arcaico onde
+[18:45] analistas dependiam da memória e de planilhas locais para monitorar decisões bilionárias
+[18:51] do país e, seguindo as instruções desse projeto radar legislativo, nós projetamos
+[18:57] uma verdadeira máquina de inteligência, uma máquina que trabalha enquanto a cidade
+[19:02] dorme.
+[19:03] O conselho do documento é super claro.
+[19:05] Encare isso como se o CEO da bússola pública tivesse cobrando o resultado para essa sexta
+[19:11] feira.
+[19:12] É a melhor mentalidade que se pode ter.
+[19:15] E, sabe, eu queria deixar um pensamento provocativo para o pessoal que nos ouve antes
+[19:19] da gente terminar.
+[19:20] Opa, manda!
+[19:22] Nós passamos essa análise inteira discutindo como usar essas tecnologias para domar
+[19:28] informações abertas e complexas de um governo, certo?
+[19:31] Certo.
+[19:33] Mas, e se a gente mudar o alvo?
+[19:36] Pensa dentro das empresas privadas hoje.
+[19:38] O tanto de contrato antigo escaneado e, meio longo de diretoria, milhares de relatórios
+[19:44] em PDF largados num servidor interno que ninguém nunca encontra nada.
+[19:48] Nossa, o caos interno das empresas.
+[19:50] Pois é.
+[19:51] A tecnologia que a gente discutiu hoje é exatamente a mesma.
+[19:54] O modelo estruturado de pipeline TL, somada a classificação semântica matemática
+[19:59] com inteligência artificial, pode ser aplicado para organizar e indexar todo esse conhecimento
+[20:04] perdido dentro de um banco, de uma indústria, de uma forma cêutica.
+[20:07] Caramba, verdade!
+[20:08] O que muda é só o origem do dado.
+[20:11] Em vez de chamar a API da Câmara, o script acessa as pastas do servidor da empresa.
+[20:16] Mas o coração matemático da classificação é o mesmo.
+[20:19] É uma ferramenta de clareza universal.
+[20:22] Adorei essa provocação.
+[20:24] É, o potencial é infinito para quem domina os fundamentos.
+[20:27] Com certeza absoluta.
+[20:29] Bom, eu agradeço demais a companhia NS Immersão Detalhada que fizemos hoje.
+[20:34] Foi um papo incrível.
+[20:36] Quero incentivar todo mundo que acompanhou a gente a continuar cultivando a curiosidade
+[20:41] técnica, a fuçar nos dados e a não deixar para pensar na automação e na segurança
+[20:46] do Git Ignore só no último minuto.
+[20:48] Muito obrigada e até a nossa próxima exploração.
