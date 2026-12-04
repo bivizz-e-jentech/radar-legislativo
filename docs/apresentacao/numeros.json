@@ -1,0 +1,390 @@
+{
+  "volume": {
+    "proposicoes": 8003,
+    "materias": 1339,
+    "com_ia": 1338,
+    "votacoes": 1886,
+    "votacoes_nominais": 22,
+    "votos": 8611,
+    "despesas": 5303,
+    "despesas_glosa": 32363.0,
+    "despesas_total": 6796043.0,
+    "deputados": 516,
+    "autorias": 2321,
+    "desde": "2026-11-05",
+    "ate": "2026-12-04"
+  },
+  "acuracia": {
+    "avaliadas": 1298,
+    "embedding": 89.5,
+    "embedding_top2": 94.8,
+    "hibrido": 94.4,
+    "avaliadas_sem_radio": 864,
+    "embedding_sem_radio": 84.4,
+    "hibrido_sem_radio": 91.7
+  },
+  "acuracia_por_tema": [
+    {
+      "tema": "Comunicações e Radiodifusão",
+      "n": 434,
+      "embedding": 99.8,
+      "hibrido": 100.0
+    },
+    {
+      "tema": "Educação, Cultura e Esporte",
+      "n": 139,
+      "embedding": 78.4,
+      "hibrido": 93.5
+    },
+    {
+      "tema": "Direitos Humanos e Cidadania",
+      "n": 107,
+      "embedding": 86.0,
+      "hibrido": 95.3
+    },
+    {
+      "tema": "Segurança Pública e Justiça Penal",
+      "n": 106,
+      "embedding": 88.7,
+      "hibrido": 94.3
+    },
+    {
+      "tema": "Homenagens e Datas",
+      "n": 80,
+      "embedding": 98.8,
+      "hibrido": 96.3
+    },
+    {
+      "tema": "Saúde",
+      "n": 77,
+      "embedding": 89.6,
+      "hibrido": 98.7
+    },
+    {
+      "tema": "Infraestrutura, Transporte e Cidades",
+      "n": 71,
+      "embedding": 83.1,
+      "hibrido": 85.7
+    },
+    {
+      "tema": "Trabalho, Previdência e Assistência",
+      "n": 67,
+      "embedding": 82.1,
+      "hibrido": 91.0
+    },
+    {
+      "tema": "Política e Administração Pública",
+      "n": 56,
+      "embedding": 75.0,
+      "hibrido": 82.1
+    },
+    {
+      "tema": "Meio Ambiente e Energia",
+      "n": 37,
+      "embedding": 86.5,
+      "hibrido": 94.6
+    },
+    {
+      "tema": "Tributário e Fiscal",
+      "n": 37,
+      "embedding": 97.3,
+      "hibrido": 97.3
+    },
+    {
+      "tema": "Agronegócio",
+      "n": 35,
+      "embedding": 71.4,
+      "hibrido": 74.3
+    },
+    {
+      "tema": "Economia, Indústria e Consumidor",
+      "n": 33,
+      "embedding": 69.7,
+      "hibrido": 84.8
+    },
+    {
+      "tema": "Tecnologia, Dados e IA",
+      "n": 19,
+      "embedding": 73.7,
+      "hibrido": 73.7
+    }
+  ],
+  "impacto": [
+    {
+      "nota": 1,
+      "n": 88
+    },
+    {
+      "nota": 2,
+      "n": 926
+    },
+    {
+      "nota": 3,
+      "n": 320
+    },
+    {
+      "nota": 4,
+      "n": 4
+    }
+  ],
+  "temas": [
+    {
+      "tema": "Comunicações e Radiodifusão",
+      "n": 434,
+      "critico": false
+    },
+    {
+      "tema": "Educação, Cultura e Esporte",
+      "n": 140,
+      "critico": false
+    },
+    {
+      "tema": "Segurança Pública e Justiça Penal",
+      "n": 124,
+      "critico": false
+    },
+    {
+      "tema": "Direitos Humanos e Cidadania",
+      "n": 112,
+      "critico": false
+    },
+    {
+      "tema": "Homenagens e Datas",
+      "n": 81,
+      "critico": false
+    },
+    {
+      "tema": "Saúde",
+      "n": 77,
+      "critico": false
+    },
+    {
+      "tema": "Infraestrutura, Transporte e Cidades",
+      "n": 73,
+      "critico": false
+    },
+    {
+      "tema": "Trabalho, Previdência e Assistência",
+      "n": 67,
+      "critico": false
+    },
+    {
+      "tema": "Política e Administração Pública",
+      "n": 63,
+      "critico": false
+    },
+    {
+      "tema": "Tributário e Fiscal",
+      "n": 41,
+      "critico": true
+    },
+    {
+      "tema": "Meio Ambiente e Energia",
+      "n": 37,
+      "critico": false
+    },
+    {
+      "tema": "Economia, Indústria e Consumidor",
+      "n": 36,
+      "critico": false
+    },
+    {
+      "tema": "Agronegócio",
+      "n": 35,
+      "critico": false
+    },
+    {
+      "tema": "Tecnologia, Dados e IA",
+      "n": 19,
+      "critico": true
+    }
+  ],
+  "custo": [
+    {
+      "etapa": "analise_llm",
+      "modelo": "gpt-4.1-mini",
+      "itens": 20,
+      "tokens_entrada": 25994,
+      "tokens_saida": 2608,
+      "custo_usd": 0.0146
+    },
+    {
+      "etapa": "analise_llm",
+      "modelo": "gpt-4o-mini",
+      "itens": 1378,
+      "tokens_entrada": 1812092,
+      "tokens_saida": 192012,
+      "custo_usd": 0.387
+    },
+    {
+      "etapa": "embedding_proposicoes",
+      "modelo": "text-embedding-3-small",
+      "itens": 1339,
+      "tokens_entrada": 179861,
+      "tokens_saida": 0,
+      "custo_usd": 0.0036
+    },
+    {
+      "etapa": "embedding_temas",
+      "modelo": "text-embedding-3-small",
+      "itens": 16,
+      "tokens_entrada": 1265,
+      "tokens_saida": 0,
+      "custo_usd": 0.0
+    },
+    {
+      "etapa": "resumo",
+      "modelo": "gpt-4o-mini",
+      "itens": 10,
+      "tokens_entrada": 4133,
+      "tokens_saida": 1075,
+      "custo_usd": 0.0013
+    }
+  ],
+  "custo_total": {
+    "usd": 0.4065
+  },
+  "top": [
+    {
+      "identificacao": "PLP 307/2026",
+      "tema": "Tributário e Fiscal",
+      "impacto_ia": 4,
+      "relevancia": 6.2,
+      "urgente": null,
+      "resumo_ia": "O PLP 307/2026 cria o Imposto sobre Grandes Fortunas, conforme previsto na Constituição. Este imposto terá alíquota progressiva e incidirá sobre o patrimônio de pessoas físicas. A proposta pode gerar um aumento na arrecadação tributária."
+    },
+    {
+      "identificacao": "PLP 297/2026",
+      "tema": "Tributário e Fiscal",
+      "impacto_ia": 4,
+      "relevancia": 6.2,
+      "urgente": null,
+      "resumo_ia": "O PLP 297/2026 institui o Imposto sobre Grandes Fortunas. A proposta cria uma nova obrigação tributária que impactará diretamente a arrecadação e a tributação sobre patrimônios elevados. Empresas e indivíduos com grandes ativos serão os principais afetados."
+    },
+    {
+      "identificacao": "MPV 1399/2026",
+      "tema": "Tributário e Fiscal",
+      "impacto_ia": 3,
+      "relevancia": 6.2,
+      "urgente": true,
+      "resumo_ia": "A Medida Provisória define alíquotas e normas para o Imposto Seletivo a serem aplicadas em 2027. Empresas que atuam na venda de produtos como cigarros, bebidas alcoólicas e açucaradas serão diretamente impactadas. A implementação será gradual, afetando a tributação desses bens."
+    },
+    {
+      "identificacao": "PLP 321/2026",
+      "tema": "Tributário e Fiscal",
+      "impacto_ia": 3,
+      "relevancia": 5.9,
+      "urgente": true,
+      "resumo_ia": "O PLP 321/2026 altera a Lei Complementar que institui o IBS e a CBS, aumentando o crédito presumido para aquisições de resíduos sólidos. Também institui o diferimento desses tributos no fornecimento de resíduos e serviços relacionados. Empresas do setor de resíduos sólidos e reciclagem serão diretamente impactadas."
+    },
+    {
+      "identificacao": "PLP 317/2026",
+      "tema": "Tributário e Fiscal",
+      "impacto_ia": 3,
+      "relevancia": 5.9,
+      "urgente": true,
+      "resumo_ia": "O PLP 317/2026 explicita regras sobre a tributação de serviços de Data Centers e computação em nuvem. A proposta busca evitar a bitributação e definir critérios para a operação desses serviços. Empresas do setor de tecnologia e serviços de informática serão diretamente impactadas."
+    }
+  ],
+  "alertas": {
+    "pendentes": 8
+  },
+  "partidos": [
+    {
+      "sigla_partido": "PSOL",
+      "deputados": 13,
+      "participacao_pct": 84.3
+    },
+    {
+      "sigla_partido": "PODE",
+      "deputados": 28,
+      "participacao_pct": 80.4
+    },
+    {
+      "sigla_partido": "UNIÃO",
+      "deputados": 50,
+      "participacao_pct": 80.4
+    },
+    {
+      "sigla_partido": "PSB",
+      "deputados": 17,
+      "participacao_pct": 76.7
+    },
+    {
+      "sigla_partido": "PT",
+      "deputados": 67,
+      "participacao_pct": 76.6
+    },
+    {
+      "sigla_partido": "PCdoB",
+      "deputados": 11,
+      "participacao_pct": 76.4
+    },
+    {
+      "sigla_partido": "PL",
+      "deputados": 98,
+      "participacao_pct": 76.0
+    },
+    {
+      "sigla_partido": "PSDB",
+      "deputados": 17,
+      "participacao_pct": 75.9
+    },
+    {
+      "sigla_partido": "PSD",
+      "deputados": 49,
+      "participacao_pct": 74.3
+    },
+    {
+      "sigla_partido": "REPUBLICANOS",
+      "deputados": 44,
+      "participacao_pct": 73.2
+    },
+    {
+      "sigla_partido": "PP",
+      "deputados": 47,
+      "participacao_pct": 72.1
+    },
+    {
+      "sigla_partido": "MDB",
+      "deputados": 38,
+      "participacao_pct": 71.8
+    }
+  ],
+  "autores": [
+    {
+      "nome": "Rubens Pereira Júnior",
+      "sigla_partido": "PT",
+      "sigla_uf": "MA",
+      "materias_autoria": 29
+    },
+    {
+      "nome": "Laura Carneiro",
+      "sigla_partido": "PSD",
+      "sigla_uf": "RJ",
+      "materias_autoria": 27
+    },
+    {
+      "nome": "Duda Ramos",
+      "sigla_partido": "PODE",
+      "sigla_uf": "RR",
+      "materias_autoria": 25
+    },
+    {
+      "nome": "Amom Mandel",
+      "sigla_partido": "REPUBLICANOS",
+      "sigla_uf": "AM",
+      "materias_autoria": 24
+    },
+    {
+      "nome": "Aureo Ribeiro",
+      "sigla_partido": "SOLIDARIEDADE",
+      "sigla_uf": "RJ",
+      "materias_autoria": 19
+    }
+  ],
+  "qualidade": [],
+  "api": {
+    "chamadas": "9219"
+  }
+}

@@ -81,7 +81,7 @@ erDiagram
         smallint mes
         text tipo_despesa
         numeric valor_liquido
-        bool estorno
+        numeric valor_glosa
     }
 ```
 
@@ -114,8 +114,9 @@ erDiagram
 | `proposicoes` | matéria principal sem ementa | descarta (sem ementa não há IA) |
 | `votacoes` | data fora da janela pedida | descarta |
 | `votos` | deputado ou tipo de voto nulo | descarta |
-| `despesas` | `valorDocumento` negativo, valor nulo, mês fora de 1–12, deputado desconhecido | descarta |
-| `despesas` | `valorLiquido` negativo | **mantém** com `estorno = true` |
+| `despesas` | `valorDocumento` negativo ou nulo, mês fora de 1–12, deputado desconhecido | descarta |
+| `despesas` | sinal do `valorLiquido` da API | ignorado: líquido = documento − glosa |
+| `despesas` | glosa maior que o documento | descarta |
 | `deputados` | UF diferente de 2 letras maiúsculas | descarta |
 
 Cada descarte vai para `qualidade_rejeicoes`. Nada some em silêncio.

@@ -54,7 +54,59 @@ flowchart LR
 
 ## Resultados
 
-<!-- RESULTADOS -->
+Janela de **05/11 a 04/12/2026** (30 dias), carregada no PostgreSQL da vps-dev-01:
+
+| Proposições | Matérias principais | Com análise de IA | Votações | Votos nominais | Despesas da cota |
+|---:|---:|---:|---:|---:|---:|
+| 8.003 | 1.339 | 1.338 | 1.886 | 8.611 | 5.303 (R$ 6.796.043) |
+
+**Acurácia do tema** contra os temas oficiais da Câmara (1.298 matérias com gabarito):
+
+| Abordagem | Todas | Sem renovações de rádio/TV (864) |
+|---|---:|---:|
+| Embedding v1 (taxonomia inicial) | 58,6% | – |
+| Embedding v2 (taxonomia corrigida) | 89,5% | 84,4% |
+| **Híbrido: embedding + LLM** | **94,4%** | **91,7%** |
+
+<details><summary>Acurácia por tema</summary>
+
+| Tema (final) | Matérias | Embedding | Híbrido |
+|---|---:|---:|---:|
+| Comunicações e Radiodifusão | 434 | 99,8% | 100,0% |
+| Educação, Cultura e Esporte | 139 | 78,4% | 93,5% |
+| Direitos Humanos e Cidadania | 107 | 86,0% | 95,3% |
+| Segurança Pública e Justiça Penal | 106 | 88,7% | 94,3% |
+| Homenagens e Datas | 80 | 98,8% | 96,3% |
+| Saúde | 77 | 89,6% | 98,7% |
+| Infraestrutura, Transporte e Cidades | 71 | 83,1% | 85,7% |
+| Trabalho, Previdência e Assistência | 67 | 82,1% | 91,0% |
+| Política e Administração Pública | 56 | 75,0% | 82,1% |
+| Meio Ambiente e Energia | 37 | 86,5% | 94,6% |
+| Tributário e Fiscal | 37 | 97,3% | 97,3% |
+| Agronegócio | 35 | 71,4% | 74,3% |
+| Economia, Indústria e Consumidor | 33 | 69,7% | 84,8% |
+| Tecnologia, Dados e IA | 19 | 73,7% | 73,7% |
+
+O gabarito tem limites: o tema oficial "Comunicações" cobre tanto rádio/TV quanto internet e plataformas,
+e a Câmara classifica, por exemplo, criminalização de *deepfake* por IA como "Comunicações". Por isso
+ele vale como acerto para os dois temas de negócio correspondentes.
+</details>
+
+**Nota de impacto** (1 a 5): 88 matérias com 1 · 926 com 2 · 320 com 3 · 4 com 4 · 0 com 5.
+A nota é exigente de propósito: o topo do relatório e os alertas precisam ser poucos.
+
+**Custo total de IA: US$ 0,41** para embeddings e análise de 1.338 matérias
+(`gpt-4o-mini` + `text-embedding-3-small`). Uma execução diária incremental custa menos de US$ 0,01.
+
+**Automação ponta a ponta testada na VPS:** `POST /api/pipeline/run?incremental=true` → extração de
+3 dias (2.360 chamadas) → carga → IA em 14 matérias novas (US$ 0,004) → relatório → alertas prontos
+para o Telegram. É exatamente o que o workflow 1 do n8n faz.
+
+| Painel | Relatório semanal |
+|---|---|
+| ![Painel](docs/img/painel.jpg) | ![Relatório](docs/img/relatorio-semanal.jpg) |
+
+Apresentação executiva (6 slides): [`docs/apresentacao/radar-legislativo-pitch.pptx`](docs/apresentacao/radar-legislativo-pitch.pptx).
 
 ## Modelo de dados
 
@@ -102,7 +154,7 @@ projeta o total antes de rodar o lote. Toda chamada grava tokens e US$ em `ia_cu
 | Detalhar também proposições antigas votadas na janela | O que é votado nesta semana importa, mesmo que tenha sido apresentado em 2023. |
 | Salvar o JSON bruto por execução em `data/raw/<execução>/` | Se a transformação quebrar, `python -m radar transformar <pasta>` reprocessa sem chamar a API. |
 | Retry exponencial e no máximo 6 chamadas paralelas | A API devolve HTTP 429 sob carga; a carga de 30 dias teve mais de 100 retries e nenhuma perda. |
-| `valorLiquido` negativo vira `estorno = true` (não é descartado) | É compensação legítima (ex.: bilhete aéreo). Descartar distorceria o total gasto. |
+| Valor líquido da cota recalculado como `valorDocumento − valorGlosa` | A API publica `valorLiquido` com o sinal invertido em 99,96% dos documentos. A primeira versão tratou isso como "estorno" e o total saiu negativo; a checagem dos números pegou o erro. |
 | Chave da despesa = hash dos campos do documento | A API não tem ID único confiável; o hash torna a carga idempotente. |
 | Embeddings **e** LLM (caminhos A + B) | O embedding sozinho erra em ementas curtas ("Altera a Lei nº X"). O LLM corrige o tema e ainda gera resumo e impacto na mesma chamada. |
 | Embedar a **descrição** do tema, não só o nome | "Saúde" vira um vetor pobre; a descrição com o vocabulário das ementas aproxima o tema da linguagem jurídica. |

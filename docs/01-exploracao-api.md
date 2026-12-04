@@ -36,8 +36,10 @@ em vez de calcular o número de páginas.
    `PEC, PLP, PL, MPV, PLV, PDL` (coluna `materia_principal`). Corta 90% do custo de IA sem perder sinal.
 2. **Votações relevantes envolvem proposições antigas.** O PL 5621/2023 foi votado em 02/12/2026.
    → As proposições afetadas pelas votações da janela também são detalhadas e carregadas.
-3. **`valorLiquido` negativo na cota não é erro**: é compensação/estorno (ex.: bilhete aéreo).
-   → Não é descartado; vira `estorno = true`. O que é descartado é `valorDocumento` negativo.
+3. **A API publica `valorLiquido` da cota com o sinal invertido**: em 4.941 de 5.177 documentos ele
+   vale exatamente `-valorDocumento` (o resto difere pela glosa), inclusive em meses de 2025.
+   → O líquido é recalculado pela definição do campo, `valorDocumento − valorGlosa`. A primeira versão
+   tratava o negativo como "estorno" e o total gasto saiu negativo; a conferência dos números pegou.
 4. **A Câmara indexa temas oficiais e palavras-chave em cerca de 1 dia**: das 19 matérias apresentadas
    em 03/12, 13 ainda estavam sem tema e sem keywords na extração do dia seguinte. Os temas oficiais são
    32, genéricos e multi-rótulo (uma proposição tem 3 ou 4), sem noção de impacto.

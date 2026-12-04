@@ -16,3 +16,6 @@ reports/*.html
 
 # Audio do curso
 *.m4a
+docs/apresentacao/node_modules/
+docs/apresentacao/render/
+docs/apresentacao/package-lock.json
