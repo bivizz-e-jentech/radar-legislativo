@@ -1,0 +1,119 @@
+{
+  "name": "Radar Legislativo · 02 · Relatório semanal por e-mail",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "4231b03b-cd7e-4ede-a0c7-ba4304f6aa24",
+      "name": "Segunda 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.RADAR_API_URL }}/relatorio",
+        "authentication": "none",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dias",
+              "value": "7"
+            },
+            {
+              "name": "formato",
+              "value": "html"
+            }
+          ]
+        }
+      },
+      "id": "5acf0862-e9d3-4f66-bbe1-ffb914ef7380",
+      "name": "Gerar relatório semanal (HTML)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.RADAR_EMAIL_REMETENTE }}",
+        "toEmail": "={{ $env.RADAR_EMAIL_CLIENTES }}",
+        "subject": "=Radar Legislativo · semana até {{ $now.setZone('America/Sao_Paulo').toFormat('dd/MM/yyyy') }}",
+        "emailFormat": "html",
+        "html": "={{ $json.data }}",
+        "options": {}
+      },
+      "id": "dfedaaf1-bf81-44bf-af42-8db8bc1b09dc",
+      "name": "Enviar e-mail aos clientes",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        300
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "SMTP Bússola Pública"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Segunda 07:00": {
+      "main": [
+        [
+          {
+            "node": "Gerar relatório semanal (HTML)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gerar relatório semanal (HTML)": {
+      "main": [
+        [
+          {
+            "node": "Enviar e-mail aos clientes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  },
+  "pinData": {},
+  "active": false,
+  "tags": [
+    {
+      "name": "radar-legislativo"
+    }
+  ]
+}

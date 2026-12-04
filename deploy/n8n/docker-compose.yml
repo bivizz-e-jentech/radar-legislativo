@@ -1,0 +1,32 @@
+# n8n para o Radar Legislativo (AINDA NÃO INSTALADO na vps-dev-01).
+# Passo a passo em docs/03-n8n.md.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: radar-legislativo-n8n
+    restart: unless-stopped
+    environment:
+      GENERIC_TIMEZONE: America/Sao_Paulo
+      TZ: America/Sao_Paulo
+      N8N_HOST: n8n.15-204-118-190.sslip.io
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://n8n.15-204-118-190.sslip.io/
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?gere com: openssl rand -hex 32}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"   # os workflows leem $env.RADAR_API_URL etc.
+      # Variáveis usadas pelos workflows
+      RADAR_API_URL: http://radar-legislativo-app:8300
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+      RADAR_EMAIL_REMETENTE: ${RADAR_EMAIL_REMETENTE}
+      RADAR_EMAIL_CLIENTES: ${RADAR_EMAIL_CLIENTES}
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - radar-legislativo-n8n:/home/node/.n8n
+    networks: [radar-legislativo]
+
+volumes:
+  radar-legislativo-n8n:
+
+networks:
+  radar-legislativo:
+    external: true
