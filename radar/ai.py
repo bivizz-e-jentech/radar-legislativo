@@ -204,7 +204,11 @@ def _analisar_um(cli: OpenAI, p: dict, temas: dict[str, int], lista: str) -> dic
     if tema_id is None:
         raise ValueError(f"tema fora da taxonomia: {dados.get('tema')!r}")
     setores = dados.get("setores") or []
-    return {"id": p["id"], "tema_llm_id": tema_id, "resumo": str(dados["resumo"]).strip(), "impacto": impacto,
+    resumo = dados.get("resumo")
+    resumo = " ".join(map(str, resumo)) if isinstance(resumo, list) else str(resumo or "")
+    if len(resumo.strip()) < 20:
+        raise ValueError("resumo vazio")
+    return {"id": p["id"], "tema_llm_id": tema_id, "resumo": resumo.strip(), "impacto": impacto,
             "justificativa": str(dados.get("justificativa", "")).strip(),
             "setores": ", ".join(setores) if isinstance(setores, list) else str(setores),
             "entrada": resp.usage.prompt_tokens, "saida": resp.usage.completion_tokens}
