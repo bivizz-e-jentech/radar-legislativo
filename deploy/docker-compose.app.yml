@@ -1,0 +1,23 @@
+# API + painel do Radar Legislativo na vps-dev-01 (mesma rede do banco).
+# Sobe com: docker compose -f docker-compose.app.yml --env-file .env up -d --build
+services:
+  radar-legislativo-app:
+    build: ..
+    image: radar-legislativo:latest
+    container_name: radar-legislativo-app
+    restart: unless-stopped
+    env_file: .env.app            # DATABASE_URL, DATABASE_URL_LEITURA, OPENAI_API_KEY, RADAR_API_TOKEN...
+    environment:
+      TZ: America/Sao_Paulo
+    ports:
+      - "127.0.0.1:8300:8300"     # publicado só pelo Caddy
+    volumes:
+      - radar-legislativo-raw:/app/data   # JSON bruto persistido entre execuções
+    networks: [radar-legislativo]
+
+volumes:
+  radar-legislativo-raw:
+
+networks:
+  radar-legislativo:
+    external: true
