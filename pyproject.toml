@@ -1,0 +1,9 @@
+[project]
+name = "radar-legislativo"
+version = "1.0.0"
+description = "Pipeline ETL com IA sobre a API de Dados Abertos da Câmara dos Deputados"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
