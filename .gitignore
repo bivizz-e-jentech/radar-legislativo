@@ -1,0 +1,18 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dados brutos e gerados (reproduziveis pelo pipeline)
+data/
+reports/*.html
+!reports/exemplo-*.html
+
+# Audio do curso
+*.m4a
