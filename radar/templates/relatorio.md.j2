@@ -1,0 +1,34 @@
+# Radar Legislativo · Relatório semanal
+
+**Câmara dos Deputados · {{ inicio.strftime('%d/%m/%Y') }} a {{ fim.strftime('%d/%m/%Y') }}**
+
+| Matérias novas | Em temas críticos | Votações (nominais) | Documentos protocolados |
+|---:|---:|---:|---:|
+| {{ kpis.materias|inteiro }} | {{ kpis.em_temas_criticos|inteiro }} | {{ kpis.votacoes|inteiro }} ({{ kpis.votacoes_nominais }}) | {{ kpis.proposicoes_total|inteiro }} |
+
+## As 5 matérias mais relevantes
+{% for p in top %}
+### {{ loop.index }}. [{{ p.identificacao }}]({{ p.url_camara }}){% if p.tema %} · {{ p.tema }}{% endif %}{% if p.impacto_ia %} · impacto {{ p.impacto_ia }}/5{% endif %}{% if p.urgente %} · urgência{% endif %}
+
+{% if p.resumo_ia %}{{ p.resumo_ia }}
+
+{% endif %}{% if p.impacto_justificativa %}*Por que importa:* {{ p.impacto_justificativa }}{% if p.setores_afetados %} Setores: {{ p.setores_afetados }}.{% endif %}
+
+{% endif %}> {{ p.ementa }}
+{% endfor %}
+
+## Matérias novas por tema (IA)
+
+| Tema | Matérias | Impacto médio |
+|---|---:|---:|
+{% for t in temas %}| {{ t.tema }}{% if t.critico %} (crítico){% endif %} | {{ t.qtd }} | {{ t.impacto_medio or '–' }} |
+{% endfor %}
+{% if autores %}
+## Deputados mais ativos
+
+| Deputado | Partido/UF | Matérias |
+|---|---|---:|
+{% for a in autores %}| {{ a.nome }} | {{ a.sigla_partido }}/{{ a.sigla_uf }} | {{ a.materias }} |
+{% endfor %}{% endif %}
+---
+Custo acumulado de IA: US$ {{ '%.4f'|format(custo_ia.total|float) }} ({{ custo_ia.itens }} itens).

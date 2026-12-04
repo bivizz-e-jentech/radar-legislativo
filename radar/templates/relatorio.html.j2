@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Legislativo · {{ inicio.strftime('%d/%m') }} a {{ fim.strftime('%d/%m/%Y') }}</title>
+<style>
+  :root { --surface:#fcfcfb; --card:#ffffff; --ink:#0b0b0b; --ink2:#52514e; --line:#e4e2dc;
+          --serie:#2a78d6; --critico:#d03b3b; --bom:#0ca30c; --aviso:#fab219; }
+  @media (prefers-color-scheme: dark) {
+    :root { --surface:#1a1a19; --card:#232322; --ink:#f0efec; --ink2:#c3c2b7; --line:#383835;
+            --serie:#3987e5; --critico:#e66767; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--surface); color:var(--ink);
+         font:15px/1.5 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:28px 20px 48px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:24px; }
+  .marca { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2); }
+  h1 { margin:4px 0 2px; font-size:26px; }
+  h2 { font-size:17px; margin:32px 0 12px; }
+  .sub { color:var(--ink2); margin:0; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:12px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .kpi b { display:block; font-size:26px; font-variant-numeric:tabular-nums; }
+  .kpi span { color:var(--ink2); font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+  .card h3 { margin:0 0 4px; font-size:16px; }
+  .card h3 a { color:inherit; }
+  .meta { color:var(--ink2); font-size:13px; margin-bottom:8px; }
+  .resumo { margin:6px 0; }
+  .ementa { color:var(--ink2); font-size:13px; margin:6px 0 0; }
+  .selo { display:inline-block; font-size:12px; border:1px solid var(--line); border-radius:999px; padding:1px 9px; margin-right:6px; }
+  .selo.critico { border-color:var(--critico); color:var(--critico); }
+  .impacto { font-variant-numeric:tabular-nums; }
+  .barras { display:grid; grid-template-columns: minmax(160px, 34%) 1fr 42px; gap:6px 10px; align-items:center; }
+  .barras .rot { font-size:14px; }
+  .barras .trilho { height:14px; }
+  .barras .barra { height:14px; background:var(--serie); border-radius:0 4px 4px 0; min-width:2px; }
+  .barras .val { text-align:right; color:var(--ink2); font-variant-numeric:tabular-nums; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--ink2); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  footer { margin-top:36px; color:var(--ink2); font-size:12px; border-top:1px solid var(--line); padding-top:12px; }
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <div class="marca">Bússola Pública · Radar Legislativo</div>
+  <h1>Relatório semanal</h1>
+  <p class="sub">Câmara dos Deputados · {{ inicio.strftime('%d/%m/%Y') }} a {{ fim.strftime('%d/%m/%Y') }}</p>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><b>{{ kpis.materias|inteiro }}</b><span>matérias novas (PL, PLP, PEC, MPV, PDL)</span></div>
+  <div class="kpi"><b>{{ kpis.em_temas_criticos|inteiro }}</b><span>em temas críticos</span></div>
+  <div class="kpi"><b>{{ kpis.votacoes|inteiro }}</b><span>votações ({{ kpis.votacoes_nominais }} nominais)</span></div>
+  <div class="kpi"><b>{{ kpis.proposicoes_total|inteiro }}</b><span>documentos protocolados no total</span></div>
+</section>
+
+<h2>As 5 matérias mais relevantes da semana</h2>
+{% for p in top %}
+<div class="card">
+  <h3><a href="{{ p.url_camara }}">{{ p.identificacao }}</a></h3>
+  <div class="meta">
+    {% if p.tema %}<span class="selo {{ 'critico' if p.tema_critico }}">{{ p.tema }}</span>{% endif %}
+    {% if p.impacto_ia %}<span class="selo impacto" title="Nota de impacto para empresas, de 1 a 5">Impacto {{ p.impacto_ia }}/5</span>{% endif %}
+    {% if p.urgente %}<span class="selo critico">Urgência</span>{% endif %}
+    {% if p.autores %}{{ p.autores }}{% endif %}
+  </div>
+  {% if p.resumo_ia %}<p class="resumo">{{ p.resumo_ia }}</p>{% endif %}
+  {% if p.impacto_justificativa %}<p class="ementa"><b>Por que importa:</b> {{ p.impacto_justificativa }}{% if p.setores_afetados %} · Setores: {{ p.setores_afetados }}{% endif %}</p>{% endif %}
+  <p class="ementa"><b>Ementa:</b> {{ p.ementa }}</p>
+</div>
+{% else %}
+<p class="sub">Nenhuma matéria principal apresentada no período.</p>
+{% endfor %}
+
+{% if criticas %}
+<h2>Radar dos temas críticos ({{ temas_criticos|join(', ') }})</h2>
+<table>
+  <thead><tr><th>Matéria</th><th>Tema</th><th>Impacto</th><th>Resumo</th></tr></thead>
+  <tbody>
+  {% for p in criticas %}
+    <tr><td><a href="{{ p.url_camara }}">{{ p.identificacao }}</a></td><td>{{ p.tema }}</td>
+        <td class="num">{{ p.impacto_ia or '–' }}</td><td>{{ p.resumo_ia or p.ementa }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>Matérias novas por tema (classificação por IA)</h2>
+<div class="barras" role="table" aria-label="Matérias novas por tema">
+{% for t in temas %}
+  <div class="rot" role="cell">{{ t.tema }}{% if t.critico %} ●{% endif %}</div>
+  <div class="trilho" role="cell"><div class="barra" style="width: {{ (100 * t.qtd / temas_max)|round(1) }}%"
+       title="{{ t.tema }}: {{ t.qtd }} matérias{% if t.impacto_medio %}, impacto médio {{ t.impacto_medio }}{% endif %}"></div></div>
+  <div class="val" role="cell">{{ t.qtd }}</div>
+{% endfor %}
+</div>
+<p class="ementa">● tema crítico para os clientes. Passe o mouse na barra para ver o impacto médio.</p>
+
+{% if votacoes %}
+<h2>Votações nominais no Plenário</h2>
+<table>
+  <thead><tr><th>Data</th><th>Matéria</th><th>Descrição</th><th>Sim</th><th>Não</th></tr></thead>
+  <tbody>
+  {% for v in votacoes %}
+    <tr><td>{{ v.data.strftime('%d/%m') }}</td><td>{{ v.identificacao or '–' }}{% if v.tema %}<br><span class="ementa">{{ v.tema }}</span>{% endif %}</td>
+        <td>{{ v.descricao }}</td><td class="num">{{ v.votos_sim }}</td><td class="num">{{ v.votos_nao }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if autores %}
+<h2>Deputados mais ativos (autoria de matérias na semana)</h2>
+<table>
+  <thead><tr><th>Deputado</th><th>Partido/UF</th><th>Matérias</th></tr></thead>
+  <tbody>{% for a in autores %}<tr><td>{{ a.nome }}</td><td>{{ a.sigla_partido }}/{{ a.sigla_uf }}</td><td class="num">{{ a.materias }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endif %}
+
+<footer>
+  Gerado automaticamente pelo pipeline Radar Legislativo a partir da API de Dados Abertos da Câmara.
+  Temas por embeddings ({{ 'OpenAI text-embedding-3-small' }}) e resumos por LLM.
+  Custo acumulado de IA: US$ {{ '%.4f'|format(custo_ia.total|float) }} em {{ custo_ia.itens }} itens processados.
+</footer>
+</div></body>
+</html>
