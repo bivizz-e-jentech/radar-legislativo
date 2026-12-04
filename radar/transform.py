@@ -101,11 +101,16 @@ def proposicoes(raw: list[dict], detalhes: list[dict], q: Qualidade,
         if not det:
             continue
         st = det.get("statusProposicao") or {}
+        # Recém-apresentada: a Câmara ainda não preencheu situação ("null") nem regime ("."). Nesse caso
+        # a última tramitação ("Apresentação de Proposição") é a melhor descrição do estágio.
+        regime = st.get("regime")
+        regime = regime if regime and regime.strip(" .") else None
+        situacao = st.get("descricaoSituacao") or st.get("descricaoTramitacao")
         linhas_det.append({
             "id": det.get("id"), "siglaTipo": det.get("siglaTipo"), "numero": det.get("numero"),
             "ano": det.get("ano"), "ementa": det.get("ementa"), "dataApresentacao": det.get("dataApresentacao"),
             "descricao_tipo": det.get("descricaoTipo"), "keywords": det.get("keywords"),
-            "regime": st.get("regime"), "situacao": st.get("descricaoSituacao"),
+            "regime": regime, "situacao": situacao,
             "orgao_situacao": st.get("siglaOrgao"), "data_ultima_tramitacao": st.get("dataHora"),
             "url_inteiro_teor": det.get("urlInteiroTeor"),
         })

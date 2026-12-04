@@ -91,17 +91,24 @@ FROM despesas x
 JOIN deputados d ON d.id = x.id_deputado
 GROUP BY d.id, d.nome, d.sigla_partido, d.sigla_uf, x.ano, x.mes;
 
--- Acurácia da IA: o tema escolhido está entre os temas oficiais que a Câmara indexou?
+-- Acurácia da IA: o tema escolhido está entre os temas oficiais (mapeados) que a Câmara indexou?
+-- Compara as duas abordagens: só embedding (caminho A puro) e híbrido embedding + LLM.
 CREATE VIEW vw_acuracia_ia AS
 SELECT p.id, p.sigla_tipo, p.ementa,
-       ti.nome                                                    AS tema_ia,
-       string_agg(DISTINCT tm.nome, '; ')                         AS temas_oficiais_mapeados,
-       bool_or(m.tema_id = p.tema_ia_id)                          AS acertou_top1,
-       bool_or(m.tema_id IN (p.tema_ia_id, p.tema_ia_segundo_id)) AS acertou_top2
+       ti.nome                                                         AS tema_ia,
+       te.nome                                                         AS tema_embedding,
+       tl.nome                                                         AS tema_llm,
+       string_agg(DISTINCT tm.nome, '; ')                              AS temas_oficiais_mapeados,
+       bool_or(m.tema_id = p.tema_ia_id)                               AS acertou_top1,
+       bool_or(m.tema_id = p.tema_embedding_id)                        AS acertou_embedding,
+       bool_or(m.tema_id IN (p.tema_embedding_id, p.tema_ia_segundo_id)) AS acertou_embedding_top2,
+       CASE WHEN p.tema_llm_id IS NOT NULL THEN bool_or(m.tema_id = p.tema_llm_id) END AS acertou_llm
 FROM proposicoes p
 JOIN proposicao_temas_oficiais o ON o.id_proposicao = p.id
 JOIN temas_mapa_oficial m        ON m.tema_oficial = o.tema
 JOIN temas tm                    ON tm.id = m.tema_id
 JOIN temas ti                    ON ti.id = p.tema_ia_id
+LEFT JOIN temas te               ON te.id = p.tema_embedding_id
+LEFT JOIN temas tl               ON tl.id = p.tema_llm_id
 WHERE p.tema_ia_id IS NOT NULL
-GROUP BY p.id, p.sigla_tipo, p.ementa, ti.nome;
+GROUP BY p.id, p.sigla_tipo, p.ementa, ti.nome, te.nome, tl.nome;

@@ -100,8 +100,8 @@ def painel():
                           (SELECT count(*) FROM despesas) despesas,
                           (SELECT min(data_apresentacao)::date FROM proposicoes WHERE materia_principal AND data_apresentacao > now() - interval '120 days') desde,
                           (SELECT coalesce(sum(custo_usd),0) FROM ia_custos) custo_ia""")[0]
-        acur = q("""SELECT count(*) avaliadas, round(100.0*avg(acertou_top1::int),1) top1,
-                           round(100.0*avg(acertou_top2::int),1) top2 FROM vw_acuracia_ia""")[0]
+        acur = q("""SELECT count(*) avaliadas, round(100.0*avg(acertou_embedding::int),1) emb,
+                           round(100.0*avg(acertou_llm::int),1) hibrido FROM vw_acuracia_ia""")[0]
         execs = q("""SELECT id, iniciado_em, finalizado_em, janela_inicio, janela_fim, status
                      FROM pipeline_execucoes ORDER BY id DESC LIMIT 8""")
         qual = q("""SELECT tabela, regra, sum(quantidade) qtd FROM qualidade_rejeicoes
@@ -117,7 +117,8 @@ def painel():
         + kpi(f"{tot['votos']:,}".replace(",", "."), "votos nominais")
         + kpi(f"{tot['despesas']:,}".replace(",", "."), "despesas da cota")
         + kpi(f"US$ {float(tot['custo_ia']):.4f}", "custo total de IA")
-        + (kpi(f"{acur['top1']}% / {acur['top2']}%", f"acurácia top-1 / top-2 ({acur['avaliadas']} avaliadas)")
+        + (kpi(f"{acur['emb']}% → {acur['hibrido']}%",
+               f"acerto do tema: só embedding → híbrido com LLM ({acur['avaliadas']} avaliadas)")
            if acur["avaliadas"] else "")
         + "<h2>Execuções do pipeline</h2>" + _tabela_html(execs)
         + "<h2>Regras de qualidade aplicadas (linhas descartadas)</h2>" + _tabela_html(qual)

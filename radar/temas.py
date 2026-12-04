@@ -28,8 +28,8 @@ TEMAS: list[dict] = [
         "cultura, arte, patrimônio histórico, religião, esporte, lazer, atletas."},
     {"id": 6, "nome": "Tecnologia, Dados e IA", "descricao":
         "Inteligência artificial, proteção de dados pessoais, LGPD, internet, plataformas digitais, redes sociais, "
-        "telecomunicações, cibersegurança, crimes cibernéticos, inovação, ciência e tecnologia, startups, "
-        "criptoativos, comunicação social, radiodifusão, governo digital."},
+        "telecomunicações, banda larga, 5G, cibersegurança, crimes cibernéticos, inovação, ciência e tecnologia, "
+        "pesquisa científica, startups, criptoativos, software, governo digital."},
     {"id": 7, "nome": "Meio Ambiente e Energia", "descricao":
         "Meio ambiente, licenciamento ambiental, desmatamento, clima, emissões de carbono, saneamento, "
         "recursos hídricos, resíduos, energia elétrica, energia renovável, petróleo, gás, mineração, "
@@ -39,7 +39,8 @@ TEMAS: list[dict] = [
         "reforma agrária, estrutura fundiária, terras, irrigação, segurança alimentar, cooperativas agrícolas."},
     {"id": 9, "nome": "Infraestrutura, Transporte e Cidades", "descricao":
         "Infraestrutura, rodovias, ferrovias, portos, aeroportos, trânsito, Código de Trânsito, mobilidade urbana, "
-        "transporte público, habitação, Minha Casa Minha Vida, desenvolvimento urbano, obras, concessões."},
+        "transporte público, habitação, Minha Casa Minha Vida, desenvolvimento urbano, obras públicas, "
+        "concessão de rodovias, portos e aeroportos."},
     {"id": 10, "nome": "Segurança Pública e Justiça Penal", "descricao":
         "Segurança pública, polícia, crime, Código Penal, processo penal, penas, prisão, sistema prisional, "
         "armas, violência, tráfico de drogas, crime organizado, forças armadas, defesa nacional."},
@@ -53,6 +54,12 @@ TEMAS: list[dict] = [
     {"id": 13, "nome": "Homenagens e Datas", "descricao":
         "Homenagem, denominação de rodovia ou obra, título de cidadão, inscrição no Livro dos Heróis e "
         "Heroínas da Pátria, institui dia nacional, data comemorativa, semana nacional, patrono, capital nacional."},
+    # v1.1: as renovações de outorga de rádio e TV (~340 PDLs/mês) caíam em Infraestrutura por causa da
+    # palavra "concessão". São rotina e não podem poluir o tema crítico de Tecnologia: ganharam tema próprio.
+    {"id": 14, "nome": "Comunicações e Radiodifusão", "descricao":
+        "Radiodifusão: aprova o ato que outorga ou renova concessão, permissão ou autorização de emissora de "
+        "rádio e televisão, serviço de radiodifusão sonora em onda média, frequência modulada, sons e imagens, "
+        "rádio comunitária, imprensa, comunicação social, propaganda e publicidade."},
 ]
 
 # De-para dos temas oficiais da Câmara (/referencias/proposicoes/codTema) para a taxonomia.
@@ -71,7 +78,7 @@ MAPA_OFICIAL: dict[str, int] = {
     "Arte, Cultura e Religião": 5,
     "Esporte e Lazer": 5,
     "Ciência, Tecnologia e Inovação": 6,
-    "Comunicações": 6,
+    "Comunicações": 14,
     "Meio Ambiente e Desenvolvimento Sustentável": 7,
     "Energia, Recursos Hídricos e Minerais": 7,
     "Agricultura, Pecuária, Pesca e Extrativismo": 8,

@@ -175,6 +175,11 @@ CREATE TABLE IF NOT EXISTS ia_custos (
     custo_usd       numeric(10,6) NOT NULL
 );
 
+-- Migração v1.1: classificação híbrida. Embedding propõe candidatos; o LLM decide.
+-- tema_ia_id continua sendo o tema FINAL (LLM quando houver, senão embedding).
+ALTER TABLE proposicoes ADD COLUMN IF NOT EXISTS tema_embedding_id smallint REFERENCES temas(id);
+ALTER TABLE proposicoes ADD COLUMN IF NOT EXISTS tema_llm_id smallint REFERENCES temas(id);
+
 CREATE TABLE IF NOT EXISTS alertas_enviados (
     id_proposicao   integer NOT NULL REFERENCES proposicoes(id),
     canal           text NOT NULL,      -- telegram | email
